@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haya Manzoor — BCA Student | Aspiring AI &amp; Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Haya Manzoor, a first-year BCA student specializing in AI & Full Stack Development at JAIN (Deemed-to-be University), Kerala. Projects, hackathons and learning journey." />
+  <meta name="author" content="Haya Manzoor" />
+  <meta name="theme-color" content="#07060C" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Haya Manzoor — Aspiring AI & Full Stack Developer" />
+  <meta property="og:description" content="Building digital experiences through code, creativity & innovation." />
+  <meta property="og:image" content="assets/images/profile.jpg" />
+  <!-- TODO: add og:url once the site is deployed -->
+  <meta property="og:url" content="" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon placeholder: a red moon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060C'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23D7263D'/%3E%3Ccircle cx='26' cy='27' r='4' fill='%23A8182C'/%3E%3Ccircle cx='38' cy='38' r='3' fill='%23A8182C'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER: the moon rises ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__moon"><span class="loader__fill" id="loaderFill"></span></div>
+    <p class="loader__name">Haya Manzoor</p>
+    <p class="loader__count"><span id="loaderCount">0</span>%</p>
+  </div>
+
+  <!-- Custom cursor (fine pointers only) -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- ============ THE WORLD: one continuous scene behind the whole page ============ -->
+  <div class="world" aria-hidden="true">
+    <div class="world__sky" id="worldSky"></div>
+    <canvas class="world__stars" id="stars"></canvas>
+    <div class="moon" id="moon">
+      <div class="moon__glow"></div>
+      <svg class="moon__disc" viewBox="0 0 200 200">
+        <defs>
+          <radialGradient id="moonGrad" cx="38%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#FF8A94" />
+            <stop offset="45%" stop-color="#E23A52" />
+            <stop offset="100%" stop-color="#8E1429" />
+          </radialGradient>
+          <radialGradient id="moonShade" cx="72%" cy="72%" r="60%">
+            <stop offset="0%" stop-color="#4A0716" stop-opacity=".5" />
+            <stop offset="100%" stop-color="#4A0716" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="url(#moonGrad)" />
+        <g fill="#9E1B33" opacity=".5">
+          <circle cx="70" cy="62" r="14" /><circle cx="128" cy="118" r="20" /><circle cx="92" cy="140" r="9" />
+          <circle cx="140" cy="70" r="7" /><circle cx="56" cy="112" r="8" /><circle cx="112" cy="84" r="5" />
+          <circle cx="160" cy="100" r="4" /><circle cx="84" cy="96" r="3" />
+        </g>
+        <circle cx="100" cy="100" r="96" fill="url(#moonShade)" />
+      </svg>
+    </div>
+    <canvas class="world__land" id="land"></canvas>
+  </div>
+
+  <!-- Falling leaves layer (whole page) -->
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Haya Manzoor — home">
+        <span class="nav__moon" aria-hidden="true"></span>
+        <span class="nav__logo-text"><b>HAYA</b><small>Manzoor · Portfolio</small></span>
+      </a>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link active">Home</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#achievements" class="nav__link">Achievements</a></li>
+          <li><a href="#education" class="nav__link">Education</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO: the camera pushes into HAYA, then out over the world ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__stage" id="heroStage">
+
+        <!-- Temple complex (original illustration) -->
+        <svg class="scene temple" id="temple" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3B3049" /><stop offset="1" stop-color="#16121F" />
+            </linearGradient>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1F1926" /><stop offset="1" stop-color="#0C0A12" />
+            </linearGradient>
+          </defs>
+
+          <!-- side pines -->
+          <g fill="#0B0A14">
+            <path d="M150 560 L210 330 L270 560Z" /><path d="M120 600 L200 380 L280 600Z" />
+            <path d="M1330 560 L1390 320 L1450 560Z" /><path d="M1300 610 L1395 370 L1490 610Z" />
+            <path d="M1440 600 L1500 420 L1560 600Z" />
+          </g>
+
+          <!-- upper hall -->
+          <g class="temple__upper">
+            <rect x="640" y="250" width="320" height="70" fill="url(#wallGrad)" />
+            <g class="win" fill="#F5B860" filter="url(#glow)">
+              <rect x="668" y="268" width="26" height="34" /><rect x="712" y="268" width="26" height="34" />
+              <rect x="756" y="268" width="26" height="34" /><rect x="818" y="268" width="26" height="34" />
+              <rect x="862" y="268" width="26" height="34" /><rect x="906" y="268" width="26" height="34" />
+            </g>
+            <path d="M590 252 Q800 200 1010 252 L980 236 Q800 170 620 236Z" fill="url(#roofGrad)" />
+            <path d="M560 258 Q600 250 640 246 L960 246 Q1000 250 1040 258 L1000 248 L600 248Z" fill="#1B1624" />
+          </g>
+
+          <!-- main hall -->
+          <g class="temple__main">
+            <rect x="470" y="360" width="660" height="140" fill="url(#wallGrad)" />
+            <g class="win win--b" fill="#F2A64A" filter="url(#glow)">
+              <rect x="500" y="392" width="40" height="70" /><rect x="560" y="392" width="40" height="70" />
+              <rect x="620" y="392" width="40" height="70" /><rect x="680" y="392" width="40" height="70" />
+              <rect x="880" y="392" width="40" height="70" /><rect x="940" y="392" width="40" height="70" />
+              <rect x="1000" y="392" width="40" height="70" /><rect x="1060" y="392" width="40" height="70" />
+            </g>
+            <rect x="745" y="382" width="110" height="118" fill="#F7C676" filter="url(#glow)" class="win win--door" />
+            <!-- curved roof with upturned eaves -->
+            <path d="M380 372 Q420 352 470 338 L1130 338 Q1180 352 1220 372 Q1160 360 1120 360 L480 360 Q440 360 380 372Z" fill="#2A2234" />
+            <path d="M430 340 Q800 250 1170 340 L1130 330 Q800 220 470 330Z" fill="url(#roofGrad)" />
+            <rect x="780" y="300" width="40" height="22" fill="#C81E3A" opacity=".85" />
+          </g>
+
+          <!-- platform + stairs -->
+          <rect x="420" y="500" width="760" height="26" fill="#17131F" />
+          <g fill="#120F19">
+            <rect x="700" y="526" width="200" height="14" /><rect x="684" y="540" width="232" height="14" />
+            <rect x="668" y="554" width="264" height="14" /><rect x="652" y="568" width="296" height="14" />
+          </g>
+
+          <!-- red torii gate (foreground left) -->
+          <g class="torii" fill="#B5172F">
+            <rect x="262" y="360" width="22" height="260" />
+            <rect x="420" y="360" width="22" height="260" />
+            <rect x="236" y="392" width="232" height="14" />
+            <path d="M206 344 Q352 366 498 344 L492 362 Q352 380 212 362Z" />
+            <rect x="344" y="366" width="16" height="26" />
+          </g>
+
+          <!-- stone lanterns -->
+          <g class="lantern" fill="#1A1622">
+            <rect x="1210" y="520" width="16" height="70" /><rect x="1190" y="488" width="56" height="12" />
+            <rect x="1200" y="500" width="36" height="24" />
+            <rect x="1206" y="504" width="24" height="16" fill="#F5B860" filter="url(#glow)" class="win" />
+          </g>
+        </svg>
+
+        <!-- Fog -->
+        <div class="scene fog fog--back" aria-hidden="true"></div>
+
+        <!-- Giant name letters -->
+        <div class="scene letters" id="letters" aria-hidden="true">
+          <span data-depth="1.2">H</span><span data-depth="0.7">A</span><span data-depth="1">Y</span><span data-depth="0.8">A</span>
+        </div>
+
+        <!-- Maple branch (built by JS) -->
+        <svg class="scene branch" id="branch" viewBox="0 0 600 500" aria-hidden="true"></svg>
+
+        <!-- Swaying grass hill -->
+        <canvas class="scene grass" id="grass" aria-hidden="true"></canvas>
+        <div class="hero__vignette" aria-hidden="true"></div>
+        <div class="hero__veil" id="veil" aria-hidden="true"></div>
+
+        <!-- Copy layer A -->
+        <div class="hero__copy hero__copy--a" id="copyA">
+          <p class="kicker"><span class="kicker__line"></span>Chapter 00 · Portfolio 2026</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__hi">Hi, I'm Haya Manzoor.</span>
+            <span class="hero__headline">Building Digital Experiences Through Code, Creativity &amp; Innovation.</span>
+          </h1>
+          <p class="hero__desc">I'm a first-year BCA student specializing in AI and Full Stack Development, passionate about building meaningful digital solutions, exploring emerging technologies, and transforming ideas into practical projects.</p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--red">Explore My Work <span aria-hidden="true">→</span></a>
+            <!-- TODO: replace href with your resume URL and remove the placeholder class -->
+            <a href="#" class="btn btn--line js-placeholder-link" data-placeholder="Resume link not added yet">Download Resume</a>
+          </div>
+        </div>
+
+        <!-- Vertical side label -->
+        <p class="hero__vertical" aria-hidden="true">Learning • Building • Growing</p>
+
+        <!-- Social + chapter index -->
+        <div class="hero__bottom">
+          <div class="hero__social">
+            <a href="https://www.linkedin.com/in/hayamanzzoor" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile of Haya Manzoor">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://github.com/HayaManzzoorr" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile of Haya Manzoor">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+          </div>
+          <ol class="chapters" aria-label="Chapters">
+            <li><a href="#about"><span>01</span><em>About</em></a></li>
+            <li><a href="#skills"><span>02</span><em>Skills</em></a></li>
+            <li><a href="#projects"><span>03</span><em>Projects</em></a></li>
+            <li><a href="#achievements"><span>04</span><em>Recognition</em></a></li>
+          </ol>
+          <p class="hero__scroll" aria-hidden="true">Scroll <span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 ABOUT ============ -->
+    <section class="chapter about" id="about" aria-labelledby="about-title">
+      <svg class="decor decor--pines decor--left" data-depth="0.55" data-pines="6" viewBox="0 0 320 1000" preserveAspectRatio="xMinYMax meet" aria-hidden="true"></svg>
+      <svg class="decor decor--pines decor--right" data-depth="0.75" data-pines="5" viewBox="0 0 320 1000" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
+      <div class="container about__grid">
+        <div class="about__portrait reveal">
+          <div class="portrait">
+            <div class="portrait__moon" aria-hidden="true"></div>
+            <div class="portrait__frame">
+              <img src="assets/images/profile.jpg" alt="Portrait of Haya Manzoor" class="portrait__img js-fallback-img" width="600" height="750" />
+              <div class="portrait__placeholder" role="img" aria-label="Profile photo placeholder">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                <strong>Photo placeholder</strong>
+                <span>Add your photo as<br><code>assets/images/profile.jpg</code></span>
+              </div>
+            </div>
+            <p class="portrait__caption">Haya Manzoor · Kerala, India</p>
+          </div>
+        </div>
+
+        <div class="about__text">
+          <header class="chapter__head reveal">
+            <p class="chapter__num">Chapter 01</p>
+            <h2 class="chapter__title" id="about-title">A Little<br>About Me</h2>
+          </header>
+          <p class="about__lead reveal">I'm Haya Manzoor, a first-year BCA student specializing in AI and Full Stack Development at JAIN (Deemed-to-be University), Kerala.</p>
+          <div class="about__body reveal">
+            <p>I'm interested in technology, web development, problem-solving, and creating digital products that address real-world challenges.</p>
+            <p>My journey is focused on learning programming fundamentals, strengthening my technical abilities, participating in hackathons, and developing practical projects.</p>
+            <p>I enjoy exploring new ideas, collaborating with teammates, and experimenting with emerging technologies.</p>
+            <p>I'm at the beginning of my development journey, and every project is an opportunity to learn, improve, and build something meaningful.</p>
+          </div>
+
+          <div class="scrolls">
+            <article class="scroll-card reveal">
+              <span class="scroll-card__num">i</span>
+              <h3>Currently Learning</h3>
+              <p>Programming fundamentals, web development, AI and full-stack technologies.</p>
+            </article>
+            <article class="scroll-card reveal" style="--d:.1s">
+              <span class="scroll-card__num">ii</span>
+              <h3>Currently Building</h3>
+              <p>Practical projects and digital solutions.</p>
+            </article>
+            <article class="scroll-card reveal" style="--d:.2s">
+              <span class="scroll-card__num">iii</span>
+              <h3>Currently Exploring</h3>
+              <p>Hackathons, innovation, technology, and creative problem-solving.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 SKILLS ============ -->
+    <section class="chapter skills" id="skills" aria-labelledby="skills-title">
+      <svg class="decor decor--shrine" data-depth="0.5" viewBox="0 0 400 500" aria-hidden="true"></svg>
+      <div class="container">
+        <header class="chapter__head chapter__head--split reveal">
+          <div>
+            <p class="chapter__num">Chapter 02</p>
+            <h2 class="chapter__title" id="skills-title">A Growing<br>Foundation</h2>
+          </div>
+          <p class="chapter__sub">Honest levels, no inflated percentages. Each lantern lights up as I learn.</p>
+        </header>
+
+        <div class="lanterns">
+          <article class="lantern-card reveal">
+            <span class="lantern-card__light" aria-hidden="true"></span>
+            <h3>Programming Languages</h3>
+            <ul class="skill-list">
+              <li>C <em>Beginner</em></li>
+              <li>Python <em>Beginner</em></li>
+              <li>C++ <em class="is-learning">Learning</em></li>
+              <li>JavaScript <em>Beginner</em></li>
+            </ul>
+          </article>
+          <article class="lantern-card reveal" style="--d:.08s">
+            <span class="lantern-card__light" aria-hidden="true"></span>
+            <h3>Web Development</h3>
+            <ul class="skill-list">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="lantern-card reveal" style="--d:.16s">
+            <span class="lantern-card__light" aria-hidden="true"></span>
+            <h3>Tools &amp; Platforms</h3>
+            <ul class="skill-list">
+              <li>Visual Studio Code</li><li>Google Colab</li>
+              <li>Git &amp; GitHub <em class="is-learning">Learning</em></li>
+              <li>OpenCode AI</li>
+            </ul>
+          </article>
+          <article class="lantern-card reveal" style="--d:.24s">
+            <span class="lantern-card__light" aria-hidden="true"></span>
+            <h3>Areas of Interest</h3>
+            <ul class="skill-list">
+              <li>Full Stack Development</li><li>Artificial Intelligence</li>
+              <li>Web Application Development</li><li>UI/UX &amp; Digital Experiences</li><li>Problem Solving</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PROJECTS ============ -->
+    <section class="chapter projects" id="projects" aria-labelledby="projects-title">
+      <svg class="decor decor--gates" data-depth="0.45" viewBox="0 0 600 1400" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"></svg>
+      <div class="container">
+        <header class="chapter__head chapter__head--split reveal">
+          <div>
+            <p class="chapter__num">Chapter 03</p>
+            <h2 class="chapter__title" id="projects-title">Selected<br>Work</h2>
+          </div>
+          <p class="chapter__sub">Hackathon builds and collaborative products, each one a step in turning an idea into something people can use.</p>
+        </header>
+
+        <!-- Featured: PharmiAI -->
+        <article class="work work--featured reveal" aria-labelledby="pharmiai-title">
+          <div class="work__media" data-scene="1">
+            <img src="assets/images/pharmiai.jpg" alt="PharmiAI project screenshot" class="work__img js-fallback-img" loading="lazy" />
+            <div class="work__placeholder" aria-hidden="true"><span>PharmiAI</span></div>
+            <span class="placeholder-tag">Preview placeholder</span>
+            <div class="seal" aria-label="Second Prize, Project Nevermore">
+              <span class="seal__big">2<sup>nd</sup></span>
+              <span class="seal__small">Prize</span>
+            </div>
+          </div>
+          <div class="work__body">
+            <p class="work__meta"><span class="badge badge--red">Second Prize Winner</span> October 2026 · 24-Hour Hackathon</p>
+            <h3 class="work__title" id="pharmiai-title">PharmiAI</h3>
+            <p class="work__tag">AI-assisted prescription reader &amp; medication safety platform.</p>
+            <p>PharmiAI is designed to make medication management safer and more accessible. It helps users understand prescriptions, identify potential duplicate active ingredients across different medicines, discover lower-cost generic alternatives, and receive multilingual voice reminders.</p>
+            <div class="work__cols">
+              <div>
+                <h4>Key Features</h4>
+                <ul class="dash-list">
+                  <li>AI-assisted prescription reading</li>
+                  <li>Duplicate active ingredient detection</li>
+                  <li>Medication safety support</li>
+                  <li>Lower-cost generic alternatives</li>
+                  <li>Multilingual voice reminders</li>
+                  <li>Accessible for elderly users &amp; non-English speakers</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Context</h4>
+                <dl class="facts">
+                  <div><dt>Team</dt><dd>Team Incepta</dd></div>
+                  <div><dt>Teammate</dt><dd>Rohan M. George</dd></div>
+                  <div><dt>Event</dt><dd>Project Nevermore – 24-Hour Hackathon</dd></div>
+                  <div><dt>Venue</dt><dd>JAIN (Deemed-to-be University), Kochi</dd></div>
+                </dl>
+                <h4>My Contribution</h4>
+                <p class="small">I worked on the concept and development of PharmiAI alongside my teammate under Team Incepta.</p>
+              </div>
+            </div>
+            <h4>Technologies</h4>
+            <!-- TODO: add confirmed technologies only -->
+            <ul class="tags"><li class="tags__pending">Tech stack to be added</li></ul>
+            <div class="work__links">
+              <a href="#" class="btn btn--red btn--sm js-placeholder-link" data-placeholder="PharmiAI live demo link not added yet">Live Demo ↗</a>
+              <a href="#" class="btn btn--line btn--sm js-placeholder-link" data-placeholder="PharmiAI repository link not added yet">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="work-grid">
+          <!-- Sane-Stop -->
+          <article class="work reveal" aria-labelledby="sanestop-title">
+            <div class="work__media" data-scene="2">
+              <img src="assets/images/sanestop.jpg" alt="Sane-Stop project screenshot" class="work__img js-fallback-img" loading="lazy" />
+              <div class="work__placeholder" aria-hidden="true"><span>Sane-Stop</span></div>
+              <span class="placeholder-tag">Preview placeholder</span>
+            </div>
+            <div class="work__body">
+              <p class="work__meta"><span class="badge">2nd Evaluation Round</span> September 2026</p>
+              <h3 class="work__title" id="sanestop-title">Sane-Stop</h3>
+              <p class="work__tag">Find nearby public toilets &amp; drinking-water points.</p>
+              <p>A responsive public utility platform improving accessibility and convenience for commuters, students, travellers, and the general public.</p>
+              <details class="more">
+                <summary>Read the case study</summary>
+                <h4>Key Features</h4>
+                <ul class="dash-list">
+                  <li>Find nearby public toilets</li><li>Locate drinking-water points</li>
+                  <li>Simple and accessible interface</li><li>Responsive, mobile-friendly experience</li>
+                  <li>Browser-based, no app download needed</li>
+                </ul>
+                <h4>My Contribution</h4>
+                <p class="small">Co-created and developed the project with my classmate Najiya Nazrin MS.</p>
+                <h4>Recognition</h4>
+                <p class="small">Advanced to the second evaluation round of a national-level hackathon.</p>
+                <h4>Technologies</h4>
+                <ul class="tags"><li class="tags__pending">Tech stack to be added</li></ul>
+              </details>
+              <p class="credit">With Najiya Nazrin MS</p>
+              <div class="work__links">
+                <a href="https://sanestop.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn--red btn--sm">Live Demo ↗</a>
+                <a href="#" class="btn btn--line btn--sm js-placeholder-link" data-placeholder="Sane-Stop repository link not added yet">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PassX -->
+          <article class="work reveal" style="--d:.1s" aria-labelledby="passx-title">
+            <div class="work__media" data-scene="3">
+              <img src="assets/images/passx.jpg" alt="PassX project screenshot" class="work__img js-fallback-img" loading="lazy" />
+              <div class="work__placeholder" aria-hidden="true"><span>PassX</span></div>
+              <span class="placeholder-tag">Preview placeholder</span>
+            </div>
+            <div class="work__body">
+              <p class="work__meta"><span class="badge">Top 30 of ~250 teams</span> 23–24 September 2026</p>
+              <h3 class="work__title" id="passx-title">PassX</h3>
+              <p class="work__tag">Digital Student Transit Pass System.</p>
+              <p>A digital student concession pass that simplifies public-transport verification with QR codes and an offline validation concept, usable even on basic smartphones.</p>
+              <details class="more">
+                <summary>Read the case study</summary>
+                <h4>Key Features</h4>
+                <ul class="dash-list">
+                  <li>Digital student concession pass</li><li>QR-based verification</li>
+                  <li>Offline validation concept</li><li>English, Malayalam &amp; Hindi support</li>
+                  <li>Mobile-friendly interface</li><li>Designed for practical public transport use</li>
+                </ul>
+                <h4>Context</h4>
+                <p class="small">Team Incepta · Anavandi – Hackathon in Motion 2026, organised by Jain School of Future Tech (ISOFT), JAIN University.</p>
+                <h4>Recognition</h4>
+                <p class="small">Shortlisted among the Top 30 teams from approximately 250 participating teams.</p>
+              </details>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>LocalStorage</li><li>OpenCode AI</li></ul>
+              <div class="work__links">
+                <a href="#" class="btn btn--red btn--sm js-placeholder-link" data-placeholder="PassX live demo link not added yet">Live Demo ↗</a>
+                <a href="#" class="btn btn--line btn--sm js-placeholder-link" data-placeholder="PassX repository link not added yet">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- KNOVIX -->
+          <article class="work reveal" aria-labelledby="knovix-title">
+            <div class="work__media" data-scene="4">
+              <img src="assets/images/knovix.jpg" alt="KNOVIX website screenshot" class="work__img js-fallback-img" loading="lazy" />
+              <div class="work__placeholder" aria-hidden="true"><span>KNOVIX</span></div>
+              <span class="placeholder-tag">Preview placeholder</span>
+            </div>
+            <div class="work__body">
+              <p class="work__meta"><span class="badge badge--gold">Developing Venture</span> EdTech</p>
+              <h3 class="work__title" id="knovix-title">KNOVIX</h3>
+              <p class="work__tag">“Knowledge that leads to success.”</p>
+              <p>An educational guidance platform helping students explore opportunities and access student-focused guidance across India, free, with zero service charges.</p>
+              <details class="more">
+                <summary>Read the case study</summary>
+                <h4>Brand Identity</h4>
+                <ul class="dash-list">
+                  <li>India's Trusted Student Guidance Platform</li>
+                  <li>Free educational guidance, zero service charges</li>
+                  <li>All-India educational services (not study-abroad)</li>
+                </ul>
+                <h4>Visual Identity</h4>
+                <p class="small">Modern EdTech SaaS design, glassmorphism-inspired elements, navy and golden-orange palette.</p>
+                <div class="swatches"><span style="--c:#1E3063">#1E3063</span><span style="--c:#F0A535">#F0A535</span></div>
+                <h4>Technologies</h4>
+                <ul class="tags"><li class="tags__pending">Tech stack to be added</li></ul>
+              </details>
+              <p class="credit">With Afsal</p>
+              <div class="work__links">
+                <a href="https://knovix-web.techinwallet.com" target="_blank" rel="noopener noreferrer" class="btn btn--red btn--sm">Live Website ↗</a>
+                <a href="#" class="btn btn--line btn--sm js-placeholder-link" data-placeholder="KNOVIX repository link not added yet">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Portfolio -->
+          <article class="work reveal" style="--d:.1s" aria-labelledby="portfolio-title">
+            <div class="work__media" data-scene="5">
+              <div class="work__placeholder work__placeholder--always" aria-hidden="true"><span>You're here</span></div>
+            </div>
+            <div class="work__body">
+              <p class="work__meta"><span class="badge badge--live"><i></i>In Development</span></p>
+              <h3 class="work__title" id="portfolio-title">Personal Portfolio</h3>
+              <p class="work__tag">This website, an ongoing project.</p>
+              <p>A personal portfolio showcasing my technical skills, projects, hackathon experiences, achievements, and learning journey.</p>
+              <details class="more">
+                <summary>Read the case study</summary>
+                <h4>Key Features</h4>
+                <ul class="dash-list">
+                  <li>Responsive layout</li><li>Scroll-driven illustrated scenes</li>
+                  <li>Interactive project showcase</li><li>Smooth scrolling and animations</li>
+                  <li>Modern UI design</li><li>Contact section</li>
+                </ul>
+              </details>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Vanilla JavaScript</li></ul>
+              <div class="work__links">
+                <a href="https://github.com/HayaManzzoorr" target="_blank" rel="noopener noreferrer" class="btn btn--line btn--sm">More on GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 ACHIEVEMENTS ============ -->
+    <section class="chapter achievements" id="achievements" aria-labelledby="achievements-title">
+      <svg class="decor decor--pagoda" data-depth="0.4" viewBox="0 0 400 900" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
+      <div class="container">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">Chapter 04</p>
+          <h2 class="chapter__title" id="achievements-title">Recognition</h2>
+        </header>
+
+        <ol class="honors">
+          <li class="honor honor--first reveal">
+            <span class="honor__index">01</span>
+            <div class="honor__seal" aria-hidden="true">2<sup>nd</sup></div>
+            <div class="honor__body">
+              <p class="honor__kicker">Second Prize · October 2026</p>
+              <h3>Project Nevermore</h3>
+              <p>24-hour hackathon at JAIN (Deemed-to-be University), Kochi.</p>
+              <p class="honor__facts"><span>Project</span> PharmiAI <span>Team</span> Team Incepta</p>
+            </div>
+          </li>
+          <li class="honor reveal" style="--d:.08s">
+            <span class="honor__index">02</span>
+            <div class="honor__seal honor__seal--ghost" aria-hidden="true">30</div>
+            <div class="honor__body">
+              <p class="honor__kicker">Top 30 Shortlist · September 2026</p>
+              <h3>Anavandi: Hackathon in Motion</h3>
+              <p>Jain School of Future Tech (ISOFT), approximately 250 participating teams.</p>
+              <p class="honor__facts"><span>Project</span> PassX <span>Team</span> Team Incepta</p>
+            </div>
+          </li>
+          <li class="honor reveal" style="--d:.16s">
+            <span class="honor__index">03</span>
+            <div class="honor__seal honor__seal--ghost" aria-hidden="true">R2</div>
+            <div class="honor__body">
+              <p class="honor__kicker">Second Evaluation Round · September 2026</p>
+              <h3>National-Level Hackathon</h3>
+              <p>Advanced to the second evaluation round.</p>
+              <p class="honor__facts"><span>Project</span> Sane-Stop</p>
+            </div>
+          </li>
+        </ol>
+        <!-- Certificates/event photos: add to assets/certificates/ and link here when available. -->
+      </div>
+    </section>
+
+    <!-- ============ 05 EDUCATION ============ -->
+    <section class="chapter education" id="education" aria-labelledby="education-title">
+      <svg class="decor decor--stairs" data-depth="0.6" viewBox="0 0 500 900" preserveAspectRatio="xMinYMax meet" aria-hidden="true"></svg>
+      <div class="container">
+        <header class="chapter__head reveal">
+          <p class="chapter__num">Chapter 05</p>
+          <h2 class="chapter__title" id="education-title">The Path</h2>
+        </header>
+
+        <ol class="steps" id="steps">
+          <li class="step step--now reveal">
+            <span class="step__year">2026 – 2029</span>
+            <div class="step__card">
+              <p class="step__status"><i></i>First Year · Currently Pursuing · Expected 2029</p>
+              <h3>JAIN (Deemed-to-be University)</h3>
+              <p class="step__sub">Bachelor of Computer Applications (BCA)</p>
+              <p>Specialization: AI &amp; Full Stack Development</p>
+              <p>Infopark Campus, Kerala, India</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__year">2025</span>
+            <div class="step__card">
+              <p class="step__status">Completed</p>
+              <h3>Higher Secondary Education</h3>
+              <p class="step__sub">Kerala State Board</p>
+              <p>PCMB — Physics, Chemistry, Mathematics and Biology</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step__year">2023</span>
+            <div class="step__card">
+              <p class="step__status">Completed</p>
+              <h3>Secondary Education</h3>
+              <p class="step__sub">Kerala State Syllabus</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ASPIRATIONS ============ -->
+    <section class="chapter aspire" aria-labelledby="aspire-title">
+      <div class="container aspire__inner">
+        <p class="chapter__num reveal">Looking Ahead</p>
+        <h2 class="aspire__quote reveal" id="aspire-title">“My long-term goal is to become a skilled technology professional and work with leading technology companies such as Google, Microsoft, and Apple.”</h2>
+        <p class="aspire__text reveal">I aim to strengthen my programming fundamentals, build meaningful projects, gain industry experience, and continuously improve as a developer.</p>
+        <p class="aspire__note reveal">Future aspirations, not current employment or affiliations.</p>
+        <ul class="tags tags--center reveal">
+          <li>Full Stack Development</li><li>Artificial Intelligence</li><li>Practical Digital Solutions</li>
+          <li>Creative Technology</li><li>Hackathons &amp; Collaboration</li><li>UI/UX Design</li><li>Emerging Technologies</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="chapter contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <header class="chapter__head reveal">
+            <p class="chapter__num">Chapter 06</p>
+            <h2 class="chapter__title" id="contact-title">Let's Connect &amp; Build Something Meaningful.</h2>
+          </header>
+          <p class="chapter__sub reveal">I'm always interested in connecting with people, exploring ideas, learning from others, and collaborating on meaningful projects.</p>
+
+          <ul class="contact__links reveal">
+            <li><a href="https://www.linkedin.com/in/hayamanzzoor" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small><span>linkedin.com/in/hayamanzzoor</span><b aria-hidden="true">↗</b></a></li>
+            <li><a href="https://github.com/HayaManzzoorr" target="_blank" rel="noopener noreferrer"><small>GitHub</small><span>github.com/HayaManzzoorr</span><b aria-hidden="true">↗</b></a></li>
+            <!-- TODO: replace with mailto:your@email.com -->
+            <li><a href="#" class="js-placeholder-link" data-placeholder="Email address not added yet"><small>Email</small><span>[Insert professional email]</span><b aria-hidden="true">↗</b></a></li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <p class="form__notice" role="note"><strong>Integration required:</strong> this form isn't connected to an email service yet, so messages won't be sent. Please reach out on LinkedIn for now.</p>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required />
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <button class="btn btn--red btn--block" type="submit">Send Message <span aria-hidden="true">→</span></button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <!-- Floating gate standing in the moonlit lake -->
+    <div class="lake-gate" aria-hidden="true">
+      <svg class="lake-gate__svg" viewBox="0 0 400 300">
+        <g fill="#B5172F" id="lakeGateShape">
+          <rect x="96" y="70" width="18" height="230" /><rect x="286" y="70" width="18" height="230" />
+          <rect x="70" y="102" width="260" height="13" />
+          <path d="M40 52 Q200 78 360 52 L354 72 Q200 94 46 72Z" />
+          <path d="M30 40 Q200 70 370 40 L366 52 Q200 80 34 52Z" fill="#1A0A10" />
+          <rect x="192" y="76" width="16" height="26" />
+        </g>
+      </svg>
+      <svg class="lake-gate__svg lake-gate__reflection" viewBox="0 0 400 300">
+        <use href="#lakeGateShape" />
+      </svg>
+    </div>
+    <div class="container">
+      <p class="footer__giant" aria-hidden="true">HAYA MANZOOR</p>
+      <div class="footer__row">
+        <div>
+          <p class="footer__name">Haya Manzoor</p>
+          <p class="footer__role">BCA Student | Aspiring AI &amp; Full Stack Developer</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/hayamanzzoor" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/HayaManzzoorr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> Haya Manzoor</p>
+        <p>Designed &amp; Built with curiosity by Haya Manzoor.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
